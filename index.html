@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#564731">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap" rel="stylesheet">
+<title>Aniversário da Deise · 36</title>
+<style>
+/*
+VOICE: afetuoso, delicado, celebração com gratidão.
+IDEA: o convite de papel do Canva, recortado em camadas reais que ganham vida.
+PICTURE: a etiqueta kraft com a chave abre a carta; o lacre carimba o convite; o coração leva ao local.
+COLOUR and TYPE: exatamente as do PDF (marrom, kraft, papel, rosa-pó; BohoSans e Bree Serif como arte).
+LAYOUT: capa 810×1440 encaixada na tela; depois, convite + local empilhados com rolagem, ligados pela corda.
+*/
+:root{color-scheme:light;--brown:#564731;--paper:#e8ded6;--pink:#f3e2d2}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#2b2318;overscroll-behavior:none}
+body{font:16px/1.4 system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#frame{position:fixed;overflow:hidden;left:0;top:0;width:100vw;height:100vh;height:100dvh}
+#frame.card{border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.screen{position:absolute;inset:0;overflow:hidden}
+#s1{background:var(--brown);z-index:2}
+#s2{background:var(--paper);z-index:1;visibility:hidden;overflow-x:hidden;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+#s2::-webkit-scrollbar{display:none}
+#s2.scroll{overflow-y:auto}
+#s2c{position:relative;width:100%;background:linear-gradient(var(--pink) 60%,#a17c5a 0)}
+.layer{position:absolute;left:0;top:0;width:810px;height:1440px;transform-origin:0 0;pointer-events:none}
+#s2 .layer{height:calc(2880px + var(--h4))}
+.layer>*,.group>*{position:absolute;display:block;pointer-events:none}
+img{-webkit-user-drag:none;user-select:none}
+.group{position:absolute;left:0;top:0;width:810px;height:1440px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Tela 1 ---------- */
+#open{position:absolute;pointer-events:auto;cursor:pointer;background:none;border:0;border-radius:200px;outline:none}
+#open:focus-visible{outline:4px solid #f0c9a6;outline-offset:6px}
+#tagGroup{transform-origin:236px 509px}
+#daisies{transform-origin:12% 98%}
+
+.s1-in #laceTop{animation:dropIn 1s cubic-bezier(.2,.8,.2,1) both}
+.s1-in #laceBot{animation:riseIn 1s cubic-bezier(.2,.8,.2,1) both}
+.s1-in #envelope{animation:pop .8s .25s cubic-bezier(.2,.9,.3,1.2) both}
+.s1-in #daisies{animation:fadeUp .9s .45s ease-out both, sway 5s 1.4s ease-in-out infinite}
+.s1-in #tagGroup{animation:tagDrop 1.3s .5s cubic-bezier(.3,1.4,.4,1) both, tagSway 4.5s 1.9s ease-in-out infinite}
+.s1-in #stamp{animation:stampIn .9s .75s cubic-bezier(.2,.9,.3,1.15) both}
+.s1-in #deise{animation:fadeUp .7s 1.25s ease-out both}
+.s1-in #n36{animation:numIn .9s 1.4s cubic-bezier(.2,.9,.3,1.3) both}
+.s1-in #waves{animation:wipe 1s 1.7s ease-out both}
+.s1-in #hand{animation:fadeIn .5s 2s both, tap 1.6s 2.5s ease-in-out infinite}
+#hand{transform-origin:60% 40%}
+
+@keyframes dropIn{from{transform:translateY(-110%)}to{transform:none}}
+@keyframes riseIn{from{transform:translateY(110%)}to{transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(2.5deg)}}
+@keyframes tagDrop{0%{opacity:0;transform:translateY(-260px) rotate(-14deg)}60%{opacity:1}100%{transform:none}}
+@keyframes tagSway{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.8deg)}}
+@keyframes stampIn{from{opacity:0;transform:translate(160px,40px) rotate(18deg) scale(.85)}to{opacity:1;transform:none}}
+@keyframes numIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes tap{0%,100%{transform:none}40%{transform:translate(-4px,-6px) scale(.92)}55%{transform:none}}
+
+.s1-out #key{animation:turn .55s ease-in-out forwards;transform-origin:22% 52%}
+.s1-out #hand{animation:fadeOut .25s forwards}
+.s1-out #tagGroup{animation:tagAway 1s .45s cubic-bezier(.5,0,.8,.4) forwards}
+.s1-out #stamp,.s1-out #deise,.s1-out #n36,.s1-out #waves{animation:stampAway .9s .55s cubic-bezier(.5,0,.8,.4) forwards}
+.s1-out #envelope{animation:envAway .8s .7s ease-in forwards}
+.s1-out #daisies{animation:envAway .8s .75s ease-in forwards;transform-origin:50% 50%}
+.s1-out #laceTop{animation:dropOut .7s .9s ease-in forwards}
+.s1-out #laceBot{animation:riseOut .7s .9s ease-in forwards}
+.s1-out{animation:fadeOut .5s 1.35s forwards}
+@keyframes turn{0%{transform:none}60%{transform:rotate(-12deg) scaleX(.82)}100%{transform:rotate(-8deg) scaleX(.78)}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes tagAway{to{transform:translate(-420px,260px) rotate(-28deg);opacity:0}}
+@keyframes stampAway{to{transform:translate(460px,240px) rotate(22deg);opacity:0}}
+@keyframes envAway{to{transform:translateY(-160px) scale(1.15);opacity:0}}
+@keyframes dropOut{to{transform:translateY(-110%)}}
+@keyframes riseOut{to{transform:translateY(110%)}}
+
+/* ---------- Tela 2: convite ---------- */
+.s2-in #paperWrap{animation:paperIn 1.1s cubic-bezier(.2,.9,.25,1.05) both}
+.s2-in #t_convida{animation:fadeUp .7s .8s ease-out both}
+.s2-in #t_aniversario{animation:write 1.3s 1s cubic-bezier(.4,0,.3,1) both}
+.s2-in #t_vamos{animation:fadeUp .8s 1.9s ease-out both}
+.s2-in #seal{animation:sealIn .7s 2.4s cubic-bezier(.3,1.5,.5,1) both}
+.s2-in #postmark{animation:inkIn .6s 2.75s ease-out both}
+.s2-in #tape{animation:tapeIn .7s 1.3s cubic-bezier(.2,.9,.3,1) both}
+.s2-in #t_data{animation:fadeUp .9s 1.6s ease-out both}
+.s2-in #t_horas{animation:fadeUp .8s 2s ease-out both}
+.s2-in #leafTL{animation:leafTL 1.2s .5s cubic-bezier(.2,.8,.2,1) both, swayL 6s 1.8s ease-in-out infinite}
+.s2-in #leafBR{animation:leafBR 1.2s 1.1s cubic-bezier(.2,.8,.2,1) both, swayR 6.5s 2.4s ease-in-out infinite}
+.s2-in #ropeGroup{animation:fadeIn .8s 1.5s both, ropeSway 3.8s 2.6s ease-in-out infinite}
+#leafTL{transform-origin:0 0}
+#leafBR{transform-origin:100% 100%}
+#ropeGroup{transform-origin:413px 1191px}
+#seal{pointer-events:auto;cursor:pointer}
+#seal.hit{animation:press .45s ease-out!important}
+#ropeGroup.tug{animation:tug .9s ease-out!important}
+#ropeHit{position:absolute;pointer-events:auto;cursor:grab}
+
+@keyframes paperIn{from{transform:translateY(-105%)}to{transform:none}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -2% 0 0)}}
+@keyframes sealIn{0%{opacity:0;transform:scale(2.6) rotate(-25deg)}70%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes inkIn{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+@keyframes tapeIn{from{clip-path:inset(0 100% 0 0);transform:rotate(-2deg)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes leafTL{from{opacity:0;transform:rotate(-35deg) scale(.7)}to{opacity:1;transform:none}}
+@keyframes leafBR{from{opacity:0;transform:rotate(35deg) scale(.7)}to{opacity:1;transform:none}}
+@keyframes swayL{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+@keyframes swayR{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@keyframes ropeSway{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}
+@keyframes press{0%{transform:none}35%{transform:scale(.86) rotate(-4deg)}70%{transform:scale(1.05)}100%{transform:none}}
+@keyframes tug{0%{transform:none}20%{transform:translateY(40px)}45%{transform:translateY(-8px) rotate(-2.5deg)}65%{transform:rotate(2deg)}85%{transform:rotate(-1deg)}100%{transform:none}}
+
+/* ---------- Tela 3: local (aparece ao rolar) ---------- */
+.rv{opacity:0}
+.p3 .rv{opacity:1}
+.p3 #heartLink{animation:heartIn .9s cubic-bezier(.3,1.5,.5,1) both}
+.p3 #heartGroup{animation:beat 2.4s 1.4s ease-in-out infinite}
+.p3 #pin{animation:pinDrop .7s .5s cubic-bezier(.3,1.6,.5,1) both}
+.p3 #t_local{animation:fadeIn .6s .8s both}
+.p3 #arrow{animation:wipe 1s .6s ease-out both}
+.p3 #t_end{animation:fadeUp .8s .2s ease-out both}
+.p3 #hand3{animation:fadeIn .5s 1.2s both, tap 1.6s 1.7s ease-in-out infinite}
+.p3b #doily{animation:fadeUp 1s ease-out both}
+.p3b #t_espero{animation:fadeUp .9s .45s ease-out both}
+.p3b #flowers{animation:flowerIn 1.1s .3s cubic-bezier(.2,.8,.2,1) both, swayF 6s 1.6s ease-in-out infinite}
+.p3b #leaf3{animation:leafBR 1.1s .55s cubic-bezier(.2,.8,.2,1) both, swayR 7s 1.8s ease-in-out infinite}
+.p3b #gingham{animation:clothIn 1.1s .15s cubic-bezier(.2,.8,.2,1) both}
+.rv2{opacity:0}
+.p3b .rv2{opacity:1}
+#heartGroup{transform-origin:624px 1690px}
+#heartLink{position:absolute;pointer-events:auto;cursor:pointer;display:block;border-radius:40%;transform-origin:624px 1690px}
+#heartLink:focus-visible{outline:5px solid #564731;outline-offset:6px}
+#addrLink{position:absolute;pointer-events:auto;cursor:pointer;display:block}
+#flowers{transform-origin:70% 100%}
+#leaf3{transform-origin:100% 100%}
+#heartLink:active #heartGroup{transform:scale(.94)}
+@keyframes heartIn{from{opacity:0;transform:scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:none}12%{transform:scale(1.05)}24%{transform:none}36%{transform:scale(1.035)}50%{transform:none}}
+@keyframes pinDrop{from{opacity:0;transform:translateY(-60px)}to{opacity:1;transform:none}}
+@keyframes flowerIn{from{opacity:0;transform:translateX(120px) rotate(10deg)}to{opacity:1;transform:none}}
+@keyframes swayF{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
+@keyframes clothIn{from{opacity:0;transform:translate(-160px,60px) rotate(-8deg)}to{opacity:1;transform:none}}
+
+
+/* ---------- Tela 4: lista de presentes ---------- */
+#gifts{position:absolute;left:0;width:810px;background:#a17c5a;pointer-events:auto;padding:262px 0 170px}
+#gifts h2{position:absolute;left:245px;top:30px;width:320px;margin:0}#gifts h2 svg{display:block;width:100%;height:auto;overflow:visible}
+#gifts .tip{position:absolute;left:0;right:0;top:168px;text-align:center;font:29px/1.2 'Bree Serif',Georgia,serif;color:#feefce;opacity:.9}
+#gifts .tip svg{width:30px;height:30px;vertical-align:-5px;margin-right:8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#gifts>ul{list-style:none;margin:0 101px;padding:0}
+#gifts>ul>li{position:relative;margin-bottom:16.5px;border-radius:15px;background:#ebd0bf;overflow:visible}
+.gi{position:relative;display:flex;align-items:center;width:100%;min-height:101px;padding:0 96px 0 136px;border:0;background:none;text-align:left;cursor:pointer;font:38px/1.1 'Bree Serif',Georgia,serif;color:#564731;border-radius:15px;overflow:hidden;pointer-events:auto}
+.gi:focus-visible{outline:5px solid #feefce;outline-offset:4px}
+.gi i{position:absolute;left:0;top:-2px;width:105px;height:105px;border-radius:50%;background:#ebd0bf;border:4.5px solid #fff;display:grid;place-items:center;z-index:2}
+.gi i svg{width:84px;height:84px;fill:none;stroke:#2f2823;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gi b{position:absolute;right:24px;top:50%;width:54px;height:54px;margin-top:-27px;border-radius:50%;background:#a17c5a;color:#feefce;display:grid;place-items:center;transition:transform .45s cubic-bezier(.3,1.5,.5,1),background .3s}
+.gi b svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round}
+.gi b::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #a17c5a;opacity:0}
+.gi::before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);opacity:0;pointer-events:none}
+li.open .gi b{transform:rotate(135deg);background:#564731}
+.info{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.3,.9,.3,1)}
+.info>div{overflow:hidden}
+.det{margin:0 34px 0 136px;padding:22px 0 30px;border-top:2.5px dashed rgba(86,71,49,.35);font:31px/1.38 'Bree Serif',Georgia,serif;color:#6b5843;opacity:0;transform:translateY(-14px);transition:opacity .35s,transform .45s}
+.det ul{margin:0;padding:0;list-style:none}
+.det li{position:relative;margin:0 0 12px!important;padding-left:26px;background:none!important;border-radius:0!important;opacity:1!important;animation:none!important}
+.det li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:50%;background:#a17c5a}
+.det strong{color:#564731;font-weight:400}
+.det .chips{display:flex;flex-wrap:wrap;gap:12px;margin:4px 0 0}
+.det .chips span{padding:8px 20px;border-radius:999px;background:#f6e6dc;border:2px solid #d9b9a3;color:#564731;font-size:28px}
+li.open .info{grid-template-rows:1fr}
+li.open .det{opacity:1;transform:none;transition-delay:.12s}
+.p4 #gifts h2{animation:write 1.1s ease-out both}
+#gifts>ul>li,#gifts .tip{opacity:0}
+.p4 #gifts .tip{animation:fadeUp .7s 1.2s ease-out both}
+.p4 #gifts>ul>li{animation:rowIn .8s cubic-bezier(.2,.9,.3,1.1) both}
+.p4 #gifts .gi i{animation:iconPop .7s cubic-bezier(.3,1.6,.5,1) both}
+.p4 #gifts .gi::before{animation:shine 5s ease-in-out infinite}
+.p4 #gifts .gi b{animation:badge 1.2s cubic-bezier(.3,1.6,.5,1) backwards}
+.p4:not(.seen) #gifts .gi b::after{animation:ring 2.6s ease-out infinite}
+@keyframes shine{0%,62%{left:-40%;opacity:0}64%{opacity:1}80%,100%{left:120%;opacity:0}}
+@keyframes badge{from{transform:scale(0) rotate(-90deg)}to{transform:none}}
+@keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.7);opacity:0}}
+.p4 #gifts>ul>li:nth-child(1),.p4 #gifts>ul>li:nth-child(1) .gi i{animation-delay:0.35s}
+.p4 #gifts>ul>li:nth-child(1) .gi b{animation-delay:1.10s}
+.p4 #gifts>ul>li:nth-child(1) .gi::before{animation-delay:1.60s}
+.p4 #gifts>ul>li:nth-child(1) .gi b::after{animation-delay:2.00s}
+.p4 #gifts>ul>li:nth-child(2),.p4 #gifts>ul>li:nth-child(2) .gi i{animation-delay:0.49s}
+.p4 #gifts>ul>li:nth-child(2) .gi b{animation-delay:1.24s}
+.p4 #gifts>ul>li:nth-child(2) .gi::before{animation-delay:1.78s}
+.p4 #gifts>ul>li:nth-child(2) .gi b::after{animation-delay:2.30s}
+.p4 #gifts>ul>li:nth-child(3),.p4 #gifts>ul>li:nth-child(3) .gi i{animation-delay:0.63s}
+.p4 #gifts>ul>li:nth-child(3) .gi b{animation-delay:1.38s}
+.p4 #gifts>ul>li:nth-child(3) .gi::before{animation-delay:1.96s}
+.p4 #gifts>ul>li:nth-child(3) .gi b::after{animation-delay:2.60s}
+.p4 #gifts>ul>li:nth-child(4),.p4 #gifts>ul>li:nth-child(4) .gi i{animation-delay:0.77s}
+.p4 #gifts>ul>li:nth-child(4) .gi b{animation-delay:1.52s}
+.p4 #gifts>ul>li:nth-child(4) .gi::before{animation-delay:2.14s}
+.p4 #gifts>ul>li:nth-child(4) .gi b::after{animation-delay:2.90s}
+.p4 #gifts>ul>li:nth-child(5),.p4 #gifts>ul>li:nth-child(5) .gi i{animation-delay:0.91s}
+.p4 #gifts>ul>li:nth-child(5) .gi b{animation-delay:1.66s}
+.p4 #gifts>ul>li:nth-child(5) .gi::before{animation-delay:2.32s}
+.p4 #gifts>ul>li:nth-child(5) .gi b::after{animation-delay:3.20s}
+.p4 #gifts>ul>li:nth-child(6),.p4 #gifts>ul>li:nth-child(6) .gi i{animation-delay:1.05s}
+.p4 #gifts>ul>li:nth-child(6) .gi b{animation-delay:1.80s}
+.p4 #gifts>ul>li:nth-child(6) .gi::before{animation-delay:2.50s}
+.p4 #gifts>ul>li:nth-child(6) .gi b::after{animation-delay:3.50s}
+.p4 #gifts>ul>li:nth-child(7),.p4 #gifts>ul>li:nth-child(7) .gi i{animation-delay:1.19s}
+.p4 #gifts>ul>li:nth-child(7) .gi b{animation-delay:1.94s}
+.p4 #gifts>ul>li:nth-child(7) .gi::before{animation-delay:2.68s}
+.p4 #gifts>ul>li:nth-child(7) .gi b::after{animation-delay:3.80s}
+.p4 #gifts>ul>li:nth-child(8),.p4 #gifts>ul>li:nth-child(8) .gi i{animation-delay:1.33s}
+.p4 #gifts>ul>li:nth-child(8) .gi b{animation-delay:2.08s}
+.p4 #gifts>ul>li:nth-child(8) .gi::before{animation-delay:2.86s}
+.p4 #gifts>ul>li:nth-child(8) .gi b::after{animation-delay:4.10s}
+.p4 #gifts>ul>li:nth-child(9),.p4 #gifts>ul>li:nth-child(9) .gi i{animation-delay:1.47s}
+.p4 #gifts>ul>li:nth-child(9) .gi b{animation-delay:2.22s}
+.p4 #gifts>ul>li:nth-child(9) .gi::before{animation-delay:3.04s}
+.p4 #gifts>ul>li:nth-child(9) .gi b::after{animation-delay:4.40s}
+
+
+@keyframes rowIn{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes iconPop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+
+#hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;width:44px;height:44px;margin-left:-22px;border:0;border-radius:50%;background:rgba(86,71,49,.78);color:#f3e2d2;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .5s;pointer-events:none}
+#hint.show{opacity:1;pointer-events:auto;animation:bob 1.8s ease-in-out infinite}
+#hint svg{width:22px;height:22px}
+@keyframes bob{0%,100%{transform:none}50%{transform:translateY(6px)}}
+
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:5}
+#replay{position:absolute;z-index:6;right:12px;top:calc(12px + env(safe-area-inset-top));width:44px;height:44px;border-radius:50%;border:0;background:rgba(86,71,49,.82);color:#f3e2d2;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .6s;pointer-events:none}
+#replay.show{opacity:1;pointer-events:auto}
+#replay:focus-visible,#hint:focus-visible{outline:3px solid #564731;outline-offset:3px}
+#replay svg{width:22px;height:22px}
+
+#loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:var(--brown);color:#e9bf99;font:15px/1 Georgia,serif;letter-spacing:.02em;transition:opacity .5s}
+#loader.done{opacity:0;pointer-events:none}
+#loader i{display:block;width:120px;height:2px;margin-top:14px;background:rgba(233,191,153,.25);overflow:hidden}
+#loader b{display:block;height:100%;width:0;background:#e9bf99;transition:width .2s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
+</style>
+</head>
+<body>
+<div id="loader" aria-live="polite"><div>Preparando seu convite…<i><b id="bar"></b></i></div></div>
+
+<div id="frame">
+  <!-- TELA 1: capa -->
+  <section class="screen" id="s1" aria-label="Capa do convite">
+    <div class="layer mid">
+      <img src="assets/bg1.jpg" alt="" style="left:0px;top:0px;width:810px;height:1440px">
+      <img id="envelope" src="assets/envelope.webp" alt="" style="left:307.0px;top:390.5px;width:361.5px;height:360.5px">
+      <img id="daisies" src="assets/daisies.webp" alt="" style="left:325.0px;top:429.0px;width:368.0px;height:306.0px">
+      <div class="group" id="tagGroup">
+        <img id="tag" src="assets/tag.webp" alt="" style="left:50.5px;top:466.0px;width:395.0px;height:615.0px">
+        <img id="clique" src="assets/clique.webp" alt="Clique aqui para abrir" style="left:116.5px;top:675.5px;width:256.5px;height:209.0px">
+        <img id="key" src="assets/key.webp" alt="" style="left:244.0px;top:441.0px;width:321.5px;height:150.0px">
+        <img id="hand" src="assets/hand.webp" alt="" style="left:218.5px;top:869.5px;width:83.0px;height:79.0px">
+      </div>
+      <img id="stamp" src="assets/stamp.webp" alt="" style="left:330.5px;top:627.0px;width:441.0px;height:469.5px">
+      <img id="n36" src="assets/n36.webp" alt="36" style="left:447.5px;top:806.5px;width:165.5px;height:202.5px">
+      <img id="waves" src="assets/waves.webp" alt="" style="left:502.5px;top:959.5px;width:234.0px;height:99.5px">
+      <img id="deise" src="assets/deise.webp" alt="Deise" style="left:521.0px;top:717.5px;width:112.0px;height:104.0px">
+      <button id="open" aria-label="Abrir o convite" style="left:40px;top:430px;width:740px;height:680px"></button>
+    </div>
+    <div class="layer top"><img id="laceTop" src="assets/laceTop.webp" alt="" style="left:0.0px;top:0.0px;width:810.0px;height:136.0px"></div>
+    <div class="layer bot"><img id="laceBot" src="assets/laceBot.webp" alt="" style="left:0.0px;top:1306.5px;width:810.0px;height:133.5px"></div>
+  </section>
+
+  <!-- TELAS 2 e 3: convite + local, com rolagem -->
+  <section class="screen" id="s2" aria-label="Convite">
+    <div id="s2c">
+      <h1 class="sr">Deise convida você para o seu aniversário! Vamos celebrar o milagre da vida com muito louvor e gratidão a Deus. 20 de março, 19 horas.</h1>
+      <p class="sr">Local: Sítio 3 Meninas, Estrada João Januário da Silva, 7475, Ratones, Florianópolis. Espero dividir com você esse momento muito especial.</p>
+      <div class="layer" id="L2">
+        <!-- página 2 -->
+        <img src="assets/bg2.jpg" alt="" style="left:0px;top:0px;width:810px;height:1440px">
+        <!-- página 3: fundo -->
+        <img src="assets/bg3.jpg" alt="" style="left:0;top:1438px;width:810px;height:1442px">
+        <div class="group" id="ropeGroup" style="height:2880px">
+          <img id="rope" src="assets/rope.webp" alt="" style="left:396.5px;top:1191.5px;width:33.0px;height:248.5px">
+          <img id="rope3" src="assets/rope3.webp" alt="" style="left:381.0px;top:1440.0px;width:33.5px;height:248.5px">
+        </div>
+        <img id="tape" src="assets/tape.webp" alt="" style="left:69.0px;top:939.0px;width:648.5px;height:133.0px">
+        <img id="t_data" src="assets/t_data.webp" alt="" style="left:142.0px;top:877.5px;width:473.0px;height:180.5px">
+        <img id="t_horas" src="assets/t_horas.webp" alt="" style="left:324.0px;top:1107.0px;width:162.5px;height:58.5px">
+        <div class="group" id="paperWrap">
+          <div style="left:-1200px;top:-2400px;width:3210px;height:1620px;background:var(--paper)"></div>
+          <img src="assets/paper.webp" alt="" style="left:0;top:-790px;width:810px;height:794px;transform:scaleY(-1)">
+          <img id="paper" src="assets/paper.webp" alt="" style="left:0.0px;top:0.0px;width:810.0px;height:794.0px">
+          <img id="postmark" src="assets/postmark.webp" alt="" style="left:0.0px;top:463.5px;width:92.5px;height:173.5px">
+          <img id="t_convida" src="assets/t_convida.webp" alt="" style="left:232.5px;top:110.0px;width:345.0px;height:26.0px">
+          <img id="t_aniversario" src="assets/t_aniversario.webp" alt="" style="left:82.0px;top:173.5px;width:646.5px;height:175.5px">
+          <img id="t_vamos" src="assets/t_vamos.webp" alt="" style="left:193.0px;top:395.0px;width:418.5px;height:61.0px">
+          <img id="seal" src="assets/seal.webp" alt="Lacre de cera: toque para comemorar" style="left:307.5px;top:483.5px;width:195.5px;height:201.0px">
+        </div>
+        <img id="leafTL" src="assets/leafTL.webp" alt="" style="left:0.0px;top:0.0px;width:278.0px;height:320.5px">
+        <img id="leafBR" src="assets/leafBR.webp" alt="" style="left:562.0px;top:1191.5px;width:248.0px;height:435.5px">
+        <div id="ropeHit" style="left:360px;top:1180px;width:110px;height:500px"></div>
+
+        <!-- página 3: conteúdo -->
+        <img id="gingham" class="rv2" src="assets/gingham.webp" alt="" style="left:0.0px;top:2050.0px;width:600.5px;height:790.5px">
+        <img id="doily" class="rv2" src="assets/doily.webp" alt="" style="left:0.0px;top:1985.5px;width:810.0px;height:573.5px">
+        <img id="t_espero" class="rv2" src="assets/t_espero.webp" alt="" style="left:183.0px;top:2196.5px;width:443.0px;height:160.0px">
+        <img id="flowers" class="rv2" src="assets/flowers.webp" alt="" style="left:568.5px;top:1930.0px;width:241.5px;height:457.0px">
+        <img id="leaf3" class="rv2" src="assets/leaf3.webp" alt="" style="left:620.5px;top:2163.5px;width:189.5px;height:382.5px">
+        <a id="addrLink" href="https://www.google.com/maps/search/?api=1&query=S%C3%ADtio%203%20Meninas%2C%20Estrada%20Jo%C3%A3o%20Janu%C3%A1rio%20da%20Silva%2C%207475%2C%20Ratones%2C%20Florian%C3%B3polis%20-%20SC" target="_blank" rel="noopener" aria-label="Endereço: Sítio 3 Meninas, Estrada João Januário da Silva, 7475, Ratones, Florianópolis. Abrir no mapa" style="left:30px;top:1710px;width:390px;height:120px">
+        </a>
+        <img id="t_end" class="rv" src="assets/t_end.webp" alt="" style="left:42.5px;top:1721.0px;width:362.5px;height:104.5px">
+        <img id="arrow" class="rv" src="assets/arrow.webp" alt="" style="left:379.0px;top:1763.0px;width:137.5px;height:81.5px">
+        <a id="heartLink" class="rv" href="https://www.google.com/maps/search/?api=1&query=S%C3%ADtio%203%20Meninas%2C%20Estrada%20Jo%C3%A3o%20Janu%C3%A1rio%20da%20Silva%2C%207475%2C%20Ratones%2C%20Florian%C3%B3polis%20-%20SC" target="_blank" rel="noopener" aria-label="Conheça o local: abrir no mapa" style="left:0;top:0;width:810px;height:2880px;pointer-events:none">
+          <div class="group" id="heartGroup" style="height:2880px">
+            <img id="heart" src="assets/heart.webp" alt="" style="left:460.5px;top:1482.5px;width:327.5px;height:381.5px">
+            <img id="pin" src="assets/pin.webp" alt="" style="left:584.0px;top:1598.5px;width:68.5px;height:99.5px">
+            <img id="t_local" src="assets/local.webp" alt="" style="left:557.5px;top:1716.0px;width:133.0px;height:60.0px">
+          </div>
+          <span style="position:absolute;pointer-events:auto;left:470px;top:1490px;width:310px;height:370px;border-radius:45%"></span>
+        </a>
+        <img id="hand3" class="rv" src="assets/hand3.webp" alt="" style="left:646.5px;top:1785.0px;width:112.0px;height:108.0px">
+
+        <!-- página 4: lista de presentes -->
+        <section id="gifts" aria-label="Lista de presentes" style="top:2880px">
+          <h2><svg id="gtitle" xmlns="http://www.w3.org/2000/svg" viewBox="0 -760 2603 790" role="img" aria-label="Presentes"><defs><clipPath id="cpP"><rect x="0" y="0" width="86" height="1000"/><rect x="0" y="442" width="400" height="600"/></clipPath>
+<clipPath id="cpT"><rect x="0" y="688" width="400" height="300"/></clipPath></defs><g transform="scale(1,-1)" fill="#feefce"><g transform="translate(0,0)"><path clip-path="url(#cpP)" d="M100 436Q100 369 101.5 310.5Q103 252 103 214Q103 182 97.5 139.0Q92 96 92 29Q92 9 84.5 -3.0Q77 -15 56 -15Q49 -15 44.5 -1.5Q40 12 40 22Q40 69 45.0 128.0Q50 187 50 244Q50 348 45.5 449.5Q41 551 41 653Q41 675 41.5 691.0Q42 707 43 710Q51 719 68.5 722.0Q86 725 105 725Q147 725 176.0 713.5Q205 702 220.5 671.5Q236 641 236 584Q236 513 221.5 478.0Q207 443 160 443Q192 413 210.5 369.0Q229 325 240 279Q252 230 270.0 187.0Q288 144 306.5 109.5Q325 75 337.0 50.5Q349 26 349 14Q349 -3 342.5 -9.5Q336 -16 327 -16Q315 -16 300.0 10.5Q285 37 267.5 80.0Q250 123 231.0 174.5Q212 226 190.5 277.0Q169 328 146.5 370.5Q124 413 100 436ZM100 702Q100 687 96.0 667.5Q92 648 92 634Q92 591 95.5 549.5Q99 508 100 465Q113 466 127.0 466.0Q141 466 161 466Q170 466 175.0 477.5Q180 489 182.0 503.5Q184 518 184 526Q184 560 180.0 587.5Q176 615 176 630Q176 670 155.5 686.0Q135 702 100 702Z"/></g><g transform="translate(283,0)"><path d="M100 436Q100 369 101.5 310.5Q103 252 103 214Q103 182 97.5 139.0Q92 96 92 29Q92 9 84.5 -3.0Q77 -15 56 -15Q49 -15 44.5 -1.5Q40 12 40 22Q40 69 45.0 128.0Q50 187 50 244Q50 348 45.5 449.5Q41 551 41 653Q41 675 41.5 691.0Q42 707 43 710Q51 719 68.5 722.0Q86 725 105 725Q147 725 176.0 713.5Q205 702 220.5 671.5Q236 641 236 584Q236 513 221.5 478.0Q207 443 160 443Q192 413 210.5 369.0Q229 325 240 279Q252 230 270.0 187.0Q288 144 306.5 109.5Q325 75 337.0 50.5Q349 26 349 14Q349 -3 342.5 -9.5Q336 -16 327 -16Q315 -16 300.0 10.5Q285 37 267.5 80.0Q250 123 231.0 174.5Q212 226 190.5 277.0Q169 328 146.5 370.5Q124 413 100 436ZM100 702Q100 687 96.0 667.5Q92 648 92 634Q92 591 95.5 549.5Q99 508 100 465Q113 466 127.0 466.0Q141 466 161 466Q170 466 175.0 477.5Q180 489 182.0 503.5Q184 518 184 526Q184 560 180.0 587.5Q176 615 176 630Q176 670 155.5 686.0Q135 702 100 702Z"/></g><g transform="translate(660,0)"><path d="M223 30Q231 30 232.0 22.5Q233 15 233 14Q233 3 224.5 0.0Q216 -3 179 -3H131Q74 -3 57.0 23.0Q40 49 40 92Q40 130 42.5 179.5Q45 229 48.5 281.5Q52 334 55.5 381.5Q59 429 61.5 463.5Q64 498 64 512Q64 518 63.0 531.5Q62 545 62 553Q62 572 62.5 595.0Q63 618 63.5 638.0Q64 658 64 667Q64 670 63.5 676.5Q63 683 63 690Q63 709 70.5 718.0Q78 727 99.5 729.5Q121 732 162 732Q178 732 196.5 730.5Q215 729 229.0 726.0Q243 723 243 716Q243 705 230 705Q214 705 201.0 706.0Q188 707 173 707Q158 707 145.0 706.5Q132 706 121 706Q121 690 117.0 673.0Q113 656 113 638Q113 620 113.5 602.5Q114 585 115 568Q158 568 183.0 567.0Q208 566 208 561Q208 548 204.5 544.5Q201 541 193 541Q178 541 160.5 542.0Q143 543 117 543Q119 517 121.0 491.5Q123 466 123 440Q123 399 115.5 353.0Q108 307 108 275Q108 240 106.5 206.5Q105 173 103.5 132.5Q102 92 102 33Q124 30 140.5 29.0Q157 28 170 28Q187 28 200.0 29.0Q213 30 223 30Z"/></g><g transform="translate(931,0)"><path d="M72 614Q72 604 72.5 595.0Q73 586 73 579Q73 517 82.0 480.0Q91 443 106.0 422.0Q121 401 138.5 386.5Q156 372 173.5 357.0Q191 342 206.0 318.0Q221 294 230.0 253.0Q239 212 239 144Q239 74 201.0 34.0Q163 -6 95 -6Q76 -6 56.0 0.0Q36 6 23.0 25.0Q10 44 10 81Q10 128 12.5 144.0Q15 160 22 160Q30 160 30 145Q30 136 29.0 119.0Q28 102 28 94Q28 51 41.5 34.0Q55 17 103 17Q125 17 139.5 35.0Q154 53 162.0 80.5Q170 108 173.5 138.0Q177 168 177 192Q177 243 160.5 279.0Q144 315 119.5 345.0Q95 375 70.5 405.5Q46 436 29.5 475.0Q13 514 13 569Q13 628 47.5 663.5Q82 699 165 699Q201 699 218.0 674.0Q235 649 235 615Q235 569 230.0 552.0Q225 535 219 535Q214 535 214 543Q214 554 216.0 576.5Q218 599 218 608Q218 649 197.5 664.0Q177 679 136 679Q102 679 87.0 660.0Q72 641 72 614Z"/></g><g transform="translate(1198,0)"><path d="M223 30Q231 30 232.0 22.5Q233 15 233 14Q233 3 224.5 0.0Q216 -3 179 -3H131Q74 -3 57.0 23.0Q40 49 40 92Q40 130 42.5 179.5Q45 229 48.5 281.5Q52 334 55.5 381.5Q59 429 61.5 463.5Q64 498 64 512Q64 518 63.0 531.5Q62 545 62 553Q62 572 62.5 595.0Q63 618 63.5 638.0Q64 658 64 667Q64 670 63.5 676.5Q63 683 63 690Q63 709 70.5 718.0Q78 727 99.5 729.5Q121 732 162 732Q178 732 196.5 730.5Q215 729 229.0 726.0Q243 723 243 716Q243 705 230 705Q214 705 201.0 706.0Q188 707 173 707Q158 707 145.0 706.5Q132 706 121 706Q121 690 117.0 673.0Q113 656 113 638Q113 620 113.5 602.5Q114 585 115 568Q158 568 183.0 567.0Q208 566 208 561Q208 548 204.5 544.5Q201 541 193 541Q178 541 160.5 542.0Q143 543 117 543Q119 517 121.0 491.5Q123 466 123 440Q123 399 115.5 353.0Q108 307 108 275Q108 240 106.5 206.5Q105 173 103.5 132.5Q102 92 102 33Q124 30 140.5 29.0Q157 28 170 28Q187 28 200.0 29.0Q213 30 223 30Z"/></g><g transform="translate(1469,0)"><path d="M238 -1Q238 -5 234.5 -7.0Q231 -9 228 -9Q225 -9 221.5 -7.5Q218 -6 218 -2Q218 0 216.5 16.0Q215 32 215 68Q215 92 216.0 110.0Q217 128 218.0 152.5Q219 177 220.0 220.0Q221 263 221 337Q215 343 202.5 366.5Q190 390 174.0 420.0Q158 450 141 475Q126 497 111.5 530.0Q97 563 86.0 593.5Q75 624 69 636Q69 602 67.0 582.5Q65 563 63.0 549.0Q61 535 61 515Q61 450 66.5 382.5Q72 315 72 237Q72 135 68.5 71.0Q65 7 65 7Q65 -2 61.5 -4.0Q58 -6 53 -6Q43 -6 43 1Q43 10 45.0 28.0Q47 46 48.5 64.5Q50 83 50 94Q50 197 45.0 301.0Q40 405 40 513Q40 556 41.5 583.0Q43 610 44.5 633.5Q46 657 46 689Q46 693 49.5 695.0Q53 697 57 697Q89 678 111.5 646.5Q134 615 152.0 578.0Q170 541 186.0 502.5Q202 464 220 431Q220 481 222.0 531.0Q224 581 224 634Q224 654 222.0 668.5Q220 683 220 685Q220 690 225.5 691.0Q231 692 234 692Q240 692 244.0 686.5Q248 681 248 661Q248 647 247.5 611.5Q247 576 246.5 528.5Q246 481 245.0 431.0Q244 381 243.5 335.5Q243 290 242.5 258.0Q242 226 242 216Q242 164 240.0 111.5Q238 59 238 -1Z"/></g><g transform="translate(1775,0)"><path clip-path="url(#cpT)" d="M223 30Q231 30 232.0 22.5Q233 15 233 14Q233 3 224.5 0.0Q216 -3 179 -3H131Q74 -3 57.0 23.0Q40 49 40 92Q40 130 42.5 179.5Q45 229 48.5 281.5Q52 334 55.5 381.5Q59 429 61.5 463.5Q64 498 64 512Q64 518 63.0 531.5Q62 545 62 553Q62 572 62.5 595.0Q63 618 63.5 638.0Q64 658 64 667Q64 670 63.5 676.5Q63 683 63 690Q63 709 70.5 718.0Q78 727 99.5 729.5Q121 732 162 732Q178 732 196.5 730.5Q215 729 229.0 726.0Q243 723 243 716Q243 705 230 705Q214 705 201.0 706.0Q188 707 173 707Q158 707 145.0 706.5Q132 706 121 706Q121 690 117.0 673.0Q113 656 113 638Q113 620 113.5 602.5Q114 585 115 568Q158 568 183.0 567.0Q208 566 208 561Q208 548 204.5 544.5Q201 541 193 541Q178 541 160.5 542.0Q143 543 117 543Q119 517 121.0 491.5Q123 466 123 440Q123 399 115.5 353.0Q108 307 108 275Q108 240 106.5 206.5Q105 173 103.5 132.5Q102 92 102 33Q124 30 140.5 29.0Q157 28 170 28Q187 28 200.0 29.0Q213 30 223 30Z"/><path transform="translate(64,0)" d="M60 671Q60 682 65.5 690.0Q71 698 87 698Q102 698 108.5 686.0Q115 674 116.0 656.0Q117 638 117 620Q117 615 116.0 584.5Q115 554 113.0 507.0Q111 460 109.5 404.0Q108 348 106.0 290.0Q104 232 103.0 180.5Q102 129 102 92V23Q102 23 100.5 17.0Q99 11 91.0 5.0Q83 -1 64 -1Q54 -1 47.0 11.5Q40 24 40 71Q40 107 45.5 156.0Q51 205 56.0 263.0Q61 321 61 383V497Q61 521 60.5 551.5Q60 582 60.0 614.0Q60 646 60 671Z"/></g><g transform="translate(2063,0)"><path d="M223 30Q231 30 232.0 22.5Q233 15 233 14Q233 3 224.5 0.0Q216 -3 179 -3H131Q74 -3 57.0 23.0Q40 49 40 92Q40 130 42.5 179.5Q45 229 48.5 281.5Q52 334 55.5 381.5Q59 429 61.5 463.5Q64 498 64 512Q64 518 63.0 531.5Q62 545 62 553Q62 572 62.5 595.0Q63 618 63.5 638.0Q64 658 64 667Q64 670 63.5 676.5Q63 683 63 690Q63 709 70.5 718.0Q78 727 99.5 729.5Q121 732 162 732Q178 732 196.5 730.5Q215 729 229.0 726.0Q243 723 243 716Q243 705 230 705Q214 705 201.0 706.0Q188 707 173 707Q158 707 145.0 706.5Q132 706 121 706Q121 690 117.0 673.0Q113 656 113 638Q113 620 113.5 602.5Q114 585 115 568Q158 568 183.0 567.0Q208 566 208 561Q208 548 204.5 544.5Q201 541 193 541Q178 541 160.5 542.0Q143 543 117 543Q119 517 121.0 491.5Q123 466 123 440Q123 399 115.5 353.0Q108 307 108 275Q108 240 106.5 206.5Q105 173 103.5 132.5Q102 92 102 33Q124 30 140.5 29.0Q157 28 170 28Q187 28 200.0 29.0Q213 30 223 30Z"/></g><g transform="translate(2334,0)"><path d="M72 614Q72 604 72.5 595.0Q73 586 73 579Q73 517 82.0 480.0Q91 443 106.0 422.0Q121 401 138.5 386.5Q156 372 173.5 357.0Q191 342 206.0 318.0Q221 294 230.0 253.0Q239 212 239 144Q239 74 201.0 34.0Q163 -6 95 -6Q76 -6 56.0 0.0Q36 6 23.0 25.0Q10 44 10 81Q10 128 12.5 144.0Q15 160 22 160Q30 160 30 145Q30 136 29.0 119.0Q28 102 28 94Q28 51 41.5 34.0Q55 17 103 17Q125 17 139.5 35.0Q154 53 162.0 80.5Q170 108 173.5 138.0Q177 168 177 192Q177 243 160.5 279.0Q144 315 119.5 345.0Q95 375 70.5 405.5Q46 436 29.5 475.0Q13 514 13 569Q13 628 47.5 663.5Q82 699 165 699Q201 699 218.0 674.0Q235 649 235 615Q235 569 230.0 552.0Q225 535 219 535Q214 535 214 543Q214 554 216.0 576.5Q218 599 218 608Q218 649 197.5 664.0Q177 679 136 679Q102 679 87.0 660.0Q72 641 72 614Z"/></g></g></svg></h2>
+          <p class="tip"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5a1.5 1.5 0 0 1 3 0V11m0-.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.6 14a1.6 1.6 0 0 1 2.6-1.8L9 15"/></svg>Toque em um presente para ver os detalhes</p>
+          <ul><li><button class="gi" aria-expanded="false" aria-controls="gi0"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 21h13v19a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2z"/><path d="M12 21v-4h7v4"/><path d="M15.5 17v-5H9"/><path d="M9 10v4"/><path d="M11 28h9v7h-9z"/><rect x="28" y="7" width="5" height="35" rx="2"/><path d="M33 11h6M33 15h6M33 19h6M33 23h6M33 27h6M33 31h6M33 35h6"/></svg></i><span>Cabelos e cuidados pessoais</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi0" role="region"><div><div class="det"><ul><li><strong>Produtos para cabelos cacheados:</strong> cremes de pentear, máscaras de hidratação, ativadores de cachos, finalizadores e óleos capilares.</li><li><strong>Natura Baunilha Amazônica:</strong> qualquer produto da linha ou fragrância.</li><li><strong>Natura Castanha:</strong> hidratantes, sabonetes, óleos corporais e outros produtos da fragrância.</li></ul></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi1"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 10c-4 0-6 5-6 12s1 17 6 17 6-9 6-17-2-12-6-12z"/><path d="M9 21c2 0 4-2 5-6 1 4 3 6 5 6"/><path d="M33 10c-4 0-6 5-6 12s1 17 6 17 6-9 6-17-2-12-6-12z"/><path d="M28 21c2 0 4-2 5-6 1 4 3 6 5 6"/></svg></i><span>Calçados</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi1" role="region"><div><div class="det"><ul><li><strong>Havaianas:</strong> tamanho 36. Qualquer modelo ou estampa.</li></ul></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi2"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="17" height="31" rx="2"/><path d="M10 9v31"/><path d="M14 17h6M14 22h6"/><path d="M27 27h14l-2 13H29z"/><path d="M30 27V13l2-3 2 3v14"/><path d="M36 27l3-13 2.5 1-2.5 12"/><path d="M33 13h-2"/></svg></i><span>Papelaria</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi2" role="region"><div><div class="det"><ul><li>Cadernos e blocos de anotação.</li><li>Canetas e marca-textos.</li><li>Adesivos e post-its.</li><li>Planners e outros itens fofos de papelaria.</li></ul></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi3"><i aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="15" cy="31" r="8"/><circle cx="15" cy="31" r="5"/><path d="M11 20l2-4h4l2 4-4 3z"/><path d="M27 12h12l3 4-9 9-9-9z"/><path d="M24 16h18M30 12l3 13M36 12l-3 13"/><path d="M34 28v4"/><circle cx="34" cy="35" r="3"/><path d="M34 38v2"/></svg></i><span>Acessórios</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi3" role="region"><div><div class="det"><ul><li>Brincos, colares, pulseiras e anéis.</li><li>Acessórios prateados ou dourados.</li></ul></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi4"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M15 32h18l-3 10H18z"/><path d="M13 32h22"/><path d="M24 32V16"/><path d="M24 26c-6 0-9-3-10-8 6 0 9 3 10 8z"/><path d="M24 23c5 0 8-3 9-7-5 0-8 3-9 7z"/><circle cx="24" cy="11" r="2"/><path d="M24 9c-1-3 2-4 3-2 2-2 4 1 2 2.4 3 .6 2 3.6-1 3 0 3-3 3-3 1-2 2-4-.6-2-2.4-3-.6-2-3.6 1-3"/></svg></i><span>Flores e plantas</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi4" role="region"><div><div class="det"><ul><li>Flores naturais.</li><li>Folhagens e plantas que possam ser cultivadas ou replantadas em vasos.</li></ul></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi5"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 17h22v20a3 3 0 0 1-3 3H16a3 3 0 0 1-3-3z"/><path d="M12 17h24"/><path d="M13 22h22M13 35h22"/><path d="M24 17v-4"/><path d="M24 13c-2-2-1-5 0-7 1 2 2 5 0 7z"/><rect x="18" y="25" width="12" height="7" rx="1"/></svg></i><span>Aromas e decoração</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi5" role="region"><div><div class="det"><ul><li><strong>Velas aromáticas:</strong> baunilha, capim-limão, bambu ou fragrâncias semelhantes.</li><li>Outros itens aromáticos para ambientes.</li></ul></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi6"><i aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M18 8l-10 5 3 8 4-2v21h18V19l4 2 3-8-10-5c-1 3-3 5-6 5s-5-2-6-5z"/><path d="M24 13v27"/><circle cx="27" cy="20" r=".9"/><circle cx="27" cy="27" r=".9"/><circle cx="27" cy="34" r=".9"/></svg></i><span>Roupas</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi6" role="region"><div><div class="det"><ul><li><strong>Pijamas de verão ou inverno:</strong> tamanho GG.</li></ul></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi7"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="24" rx="3"/><path d="M16 13v24"/><path d="M5 22h38"/><path d="M16 22c-3-5-9-5-8-1 1 3 5 2 8 1zM16 22c3-5 9-5 8-1-1 3-5 2-8 1z"/><path d="M16 22l-4 6M16 22l4 6"/><path d="M28 30h10"/></svg></i><span>Vales-presente</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi7" role="region"><div><div class="det"><div class="chips"><span>Renner</span><span>O Boticário</span><span>Riachuelo</span><span>C&amp;A</span><span>Camicado</span></div></div></div></div></li><li><button class="gi" aria-expanded="false" aria-controls="gi8"><i aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="21" width="30" height="20" rx="2"/><rect x="7" y="15" width="34" height="6" rx="1.5"/><path d="M24 15v26"/><path d="M24 15c-3-6-10-7-10-3 0 3 6 3 10 3zM24 15c3-6 10-7 10-3 0 3-6 3-10 3z"/><path d="M16 31.5c-1.6-1.6-3-2.8-3-4.3a1.8 1.8 0 0 1 3-1.2 1.8 1.8 0 0 1 3 1.2c0 1.5-1.4 2.7-3 4.3z"/></svg></i><span>Presentes livres</span><b aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button><div class="info" id="gi8" role="region"><div><div class="det"><ul><li>Qualquer presente que faça você lembrar de mim.</li></ul></div></div></div></li></ul>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <canvas id="confetti"></canvas>
+  <button id="replay" aria-label="Ver o convite de novo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+  <button id="hint" aria-label="Rolar para ver o local"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const frame=$('frame'),s1=$('s1'),s2=$('s2'),s2c=$('s2c'),L2=$('L2');
+const W=810,H=1440; let H4=1044;
+const gifts=$('gifts');
+function measure(){ H4=gifts.offsetHeight; document.documentElement.style.setProperty('--h4',H4+'px'); s2c.style.height=((2*H+H4)*s2scale)+'px'; }
+const cv=$('confetti'),cx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2);
+let parts=[],raf=0,s2scale=1;
+
+function layout(){
+  const vw=innerWidth,vh=innerHeight;
+  let fw=vw,fh=vh,card=false;
+  if(vw/vh>0.72){ card=true; fh=vh<500?vh:Math.min(vh*0.94,vh-24); fw=fh*W/H; }
+  frame.classList.toggle('card',card);
+  Object.assign(frame.style,{width:fw+'px',height:fh+'px',left:(vw-fw)/2+'px',top:(vh-fh)/2+'px'});
+  // capa: encaixa inteira; rendas presas no topo e na base
+  const s=Math.min(fw/W,fh/H), x=(fw-W*s)/2, my=(fh-H*s)/2;
+  for(const l of s1.querySelectorAll('.layer')){
+    const y=l.classList.contains('top')?0:l.classList.contains('bot')?fh-H*s:my;
+    l.style.transform=`translate(${x}px,${y}px) scale(${s})`;
+  }
+  // convite + local: largura total, rolagem vertical
+  const ratio=s2.scrollHeight>s2.clientHeight?s2.scrollTop/(s2.scrollHeight-s2.clientHeight):0;
+  s2scale=fw/W;
+  L2.style.transform=`scale(${s2scale})`;
+  measure();
+  s2.scrollTop=ratio*(s2.scrollHeight-s2.clientHeight);
+  cv.width=fw*dpr; cv.height=fh*dpr; cv.style.width=fw+'px'; cv.style.height=fh+'px';
+}
+
+// confete nas cores do convite
+const cols=['#8a2a22','#c9a27a','#e9bf99','#564731','#b98a6a','#f3e2d2','#d8c48f'];
+function burst(px,py,n=70){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) n=18;
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,v=4+Math.random()*9;
+    parts.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,
+      w:6+Math.random()*8,h:3+Math.random()*5,c:cols[i%cols.length],life:1});
+  }
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){
+    p.vy+=.28; p.vx*=.985; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.life-=.008;
+    cx.save(); cx.globalAlpha=Math.max(0,Math.min(1,p.life*1.6)); cx.translate(p.x,p.y); cx.rotate(p.r);
+    cx.fillStyle=p.c; cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2))+1); cx.restore();
+  }
+  raf=parts.length?requestAnimationFrame(tick):0;
+}
+function centerOf(el){const r=el.getBoundingClientRect(),f=frame.getBoundingClientRect();return[r.left-f.left+r.width/2,r.top-f.top+r.height/2]}
+
+// revela a parte do local conforme a rolagem
+function reveal(){
+  const top=s2.scrollTop, vh=s2.clientHeight, s=s2scale;
+  if(top+vh > (H+200)*s) s2c.classList.add('p3');
+  if(top+vh > (H+720)*s) s2c.classList.add('p3b');
+  if(top+vh > (2*H+160)*s) s2c.classList.add('p4');
+  if(top>30) $('hint').classList.remove('show');
+}
+s2.addEventListener('scroll',reveal,{passive:true});
+
+let opened=false,timers=[];
+const later=(f,t)=>timers.push(setTimeout(f,t));
+function openInvite(){
+  if(opened) return; opened=true;
+  s1.classList.remove('s1-in'); void s1.offsetWidth;
+  s1.classList.add('s1-out');
+  later(()=>{ s2.style.visibility='visible'; s2.scrollTop=0; s2.classList.add('s2-in'); },1000);
+  later(()=>{ s1.style.visibility='hidden'; },1900);
+  later(()=>{ const [x,y]=centerOf($('seal')); burst(x,y,90); },3150);
+  later(()=>{ s2.classList.add('scroll'); reveal(); $('replay').classList.add('show'); if(s2.scrollTop<30) $('hint').classList.add('show'); },3400);
+}
+$('open').addEventListener('click',openInvite);
+s1.addEventListener('click',e=>{if(e.target===s1)openInvite()});
+addEventListener('keydown',e=>{if(!opened&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openInvite()}});
+
+$('seal').addEventListener('click',()=>{
+  const el=$('seal'); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+  const [x,y]=centerOf(el); burst(x,y);
+});
+$('ropeHit').addEventListener('click',()=>{
+  const el=$('ropeGroup'); el.classList.remove('tug'); void el.offsetWidth; el.classList.add('tug');
+  setTimeout(()=>el.classList.remove('tug'),950);
+});
+$('hint').addEventListener('click',()=>{
+  s2.scrollTo({top:H*s2scale,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
+$('replay').addEventListener('click',()=>{
+  timers.forEach(clearTimeout); timers=[];
+  $('replay').classList.remove('show'); $('hint').classList.remove('show');
+  s2.classList.remove('s2-in','scroll'); s2c.classList.remove('p3','p3b','p4','seen'); for(const o of gifts.querySelectorAll('li.open')){o.classList.remove('open');o.firstElementChild.setAttribute('aria-expanded','false')} measure();;
+  s2.scrollTop=0; s2.style.visibility='hidden';
+  s1.classList.remove('s1-out'); s1.style.visibility='visible'; void s1.offsetWidth;
+  s1.classList.add('s1-in'); opened=false;
+});
+
+for(const btn of gifts.querySelectorAll('.gi')){
+  btn.addEventListener('click',()=>{
+    const li=btn.parentElement, open=!li.classList.contains('open');
+    for(const o of gifts.querySelectorAll('li.open')){ o.classList.remove('open'); o.firstElementChild.setAttribute('aria-expanded','false'); }
+    if(open){ li.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+    s2c.classList.add('seen');
+    // acompanha a altura enquanto abre/fecha
+    const t0=performance.now(); const follow=()=>{ measure(); if(performance.now()-t0<650) requestAnimationFrame(follow); }; follow();
+    if(open) setTimeout(()=>{ const r=li.getBoundingClientRect(), f=s2.getBoundingClientRect(); if(r.bottom>f.bottom-10) s2.scrollBy({top:r.bottom-f.bottom+30,behavior:'smooth'}); },520);
+  });
+}
+addEventListener('resize',layout); layout();
+
+const imgs=[...document.images]; let done=0;
+const finish=async()=>{ try{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))])}catch(e){} $('loader').classList.add('done'); s1.classList.add('s1-in'); };
+const step=()=>{done++; $('bar').style.width=(done/imgs.length*100)+'%'; if(done===imgs.length) setTimeout(finish,250)};
+imgs.forEach(im=>{ if(im.complete) step(); else{ im.addEventListener('load',step,{once:true}); im.addEventListener('error',step,{once:true}); } });
+}
+</script>
+</body>
+</html>
